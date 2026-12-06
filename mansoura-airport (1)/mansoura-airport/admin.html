@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Staff Portal | Mansoura Airport</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2-7h-4l-2 2h-3l2-4-2-4h3l2 2h4l-2-7h3z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Staff portal</h1>
+        <p>Manage flights, bookings and staff. Authorized personnel only.</p>
+      </div>
+    </section>
+
+    <!-- Sign in -->
+    <section class="container pull-up" id="login-section" hidden>
+      <form class="card auth-card" id="login-form" novalidate>
+        <h3>Sign in</h3>
+        <div class="field" style="margin-bottom:1rem"><label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="username" required></div>
+        <div class="field" style="margin-bottom:1rem"><label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required></div>
+        <div id="login-error" class="alert alert-danger" style="margin-bottom:1rem" hidden></div>
+        <button class="btn btn-primary btn-block" id="login-submit" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <!-- Signed in but not an admin -->
+    <section class="container pull-up" id="denied-section" hidden>
+      <div class="card auth-card">
+        <h3>Access denied</h3>
+        <p class="muted">The account <strong id="denied-email"></strong> is not authorized for the staff portal.
+          Ask an administrator to add your account to <code>admin_users</code>.</p>
+        <button class="btn btn-outline" id="denied-logout" type="button">Sign out</button>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="container pull-up" id="dashboard" hidden style="padding-bottom:2rem">
+      <div class="toolbar card" style="padding:.9rem 1.2rem">
+        <span>Signed in as <strong id="admin-email"></strong></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn" type="button">Sign out</button>
+      </div>
+
+      <div class="grid grid-4" id="stats" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:1.25rem"></div>
+
+      <div class="section-title"><h2>Add a flight</h2></div>
+      <form class="card" id="flight-form" novalidate>
+        <div class="form-grid cols-3">
+          <div class="field"><label for="f-number">Flight number</label>
+            <input id="f-number" required maxlength="10" placeholder="MS123"></div>
+          <div class="field span-2"><label for="f-route">Route</label><select id="f-route" required></select></div>
+          <div class="field"><label for="f-aircraft">Aircraft</label><select id="f-aircraft" required></select></div>
+          <div class="field"><label for="f-gate">Gate</label><select id="f-gate"></select></div>
+          <div class="field"><label for="f-price">Base price (USD)</label>
+            <input id="f-price" type="number" min="0" step="0.01" required value="100"></div>
+          <div class="field"><label for="f-departure">Departure</label>
+            <input id="f-departure" type="datetime-local" required></div>
+          <div class="field"><label for="f-arrival">Arrival</label>
+            <input id="f-arrival" type="datetime-local" required></div>
+          <button class="btn btn-primary" id="flight-submit" type="submit">Create flight</button>
+        </div>
+      </form>
+
+      <div class="section-title"><h2>Flights</h2></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Flight</th><th>Route</th><th>Departure</th><th>Gate</th><th>Seats free</th><th>Status</th><th></th></tr></thead>
+          <tbody id="flights-body"></tbody>
+        </table>
+      </div>
+
+      <div class="section-title"><h2>Recent bookings</h2></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Reference</th><th>Passenger</th><th>Flight</th><th>Seat</th><th>Price</th><th>Status</th><th>Booked</th></tr></thead>
+          <tbody id="tickets-body"></tbody>
+        </table>
+      </div>
+
+      <div class="section-title"><h2>Staff</h2></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Name</th><th>Role</th><th>Airport</th><th>Hired</th></tr></thead>
+          <tbody id="employees-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-root" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/admin.js"></script>
+</body>
+</html>

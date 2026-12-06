@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Mansoura Airport - components: buttons, forms, cards, badges, tables, ...
+   ========================================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .7rem 1.25rem; border-radius: 10px; border: 1px solid transparent;
+  font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer;
+  transition: background .15s, transform .05s, box-shadow .15s;
+}
+.btn:hover { text-decoration: none; }
+.btn:active { transform: translateY(1px); }
+.btn[disabled], .btn.disabled { opacity: .55; cursor: not-allowed; pointer-events: none; }
+.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 6px 16px rgba(11, 95, 255, .28); }
+.btn-primary:hover { background: var(--brand-dark); }
+.btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+.btn-outline:hover { border-color: #b8c4d6; background: #f8fafc; }
+.btn-ghost { background: transparent; color: var(--brand); }
+.btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #f5c2bd; }
+.btn-danger:hover { background: #fbd5d1; }
+.btn-sm { padding: .4rem .8rem; font-size: .85rem; border-radius: 8px; }
+.btn-block { width: 100%; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem;
+}
+.card-flat { box-shadow: none; }
+.card h3 { margin-bottom: .75rem; }
+
+.feature { padding: 1.5rem; }
+.feature .icon {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--info-bg); color: var(--brand); margin-bottom: 1rem;
+}
+.feature .icon svg { width: 22px; height: 22px; }
+.feature p { color: var(--muted); margin: 0; font-size: .95rem; }
+
+/* ---------- Forms ---------- */
+.form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(4, 1fr); align-items: end; }
+.form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.form-grid .span-2 { grid-column: span 2; }
+.form-grid .span-all { grid-column: 1 / -1; }
+@media (max-width: 900px) { .form-grid, .form-grid.cols-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .form-grid, .form-grid.cols-2, .form-grid.cols-3 { grid-template-columns: 1fr; } .form-grid .span-2 { grid-column: auto; } }
+
+.field label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: .35rem; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: .7rem .85rem; font: inherit; color: var(--text);
+  background: #fff; border: 1px solid #cdd7e5; border-radius: 10px;
+}
+.field input:focus, .field select:focus { border-color: var(--brand); outline: 3px solid rgba(11, 95, 255, .15); }
+.field .hint { font-size: .78rem; color: var(--muted); margin-top: .3rem; }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block; padding: .18rem .6rem; border-radius: 999px;
+  font-size: .76rem; font-weight: 650; white-space: nowrap;
+}
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-warn    { background: var(--warn-bg);    color: var(--warn); }
+.badge-danger  { background: var(--danger-bg);  color: var(--danger); }
+.badge-info    { background: var(--info-bg);    color: var(--info); }
+.badge-neutral { background: #eef2f7;           color: #475569; }
+
+/* ---------- Tabs ---------- */
+.tabs { display: inline-flex; background: #eaf0f8; border-radius: 999px; padding: .25rem; gap: .2rem; }
+.tab {
+  border: 0; background: transparent; padding: .45rem 1.1rem; border-radius: 999px;
+  font: inherit; font-weight: 600; font-size: .9rem; color: var(--muted); cursor: pointer;
+}
+.tab.active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+
+/* ---------- Tables / flight board ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+.table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.table th {
+  text-align: left; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); background: #f8fafc; padding: .8rem 1rem; white-space: nowrap;
+}
+.table td { padding: .85rem 1rem; border-top: 1px solid var(--border); vertical-align: middle; }
+.table tr:hover td { background: #fafcff; }
+.table .mono { font-variant-numeric: tabular-nums; font-weight: 600; }
+.table .actions { display: flex; gap: .4rem; justify-content: flex-end; }
+
+.board-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+
+/* ---------- Flight cards ---------- */
+.flight-list { display: grid; gap: 1rem; }
+.flight-card {
+  display: grid; grid-template-columns: 150px 1fr auto; gap: 1.5rem; align-items: center;
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.2rem 1.5rem; box-shadow: var(--shadow);
+}
+.flight-card .airline { font-weight: 650; }
+.flight-card .airline small { display: block; color: var(--muted); font-weight: 500; }
+.leg { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; }
+.leg .point strong { display: block; font-size: 1.35rem; line-height: 1.1; }
+.leg .point span { color: var(--muted); font-size: .85rem; }
+.leg .point.end { text-align: right; }
+.leg .line { text-align: center; color: var(--muted); font-size: .8rem; }
+.leg .line::before {
+  content: ""; display: block; height: 2px; margin: .35rem 0;
+  background: linear-gradient(90deg, #cbd5e1, var(--brand), #cbd5e1);
+  border-radius: 2px;
+}
+.flight-card .buy { text-align: right; display: grid; gap: .4rem; justify-items: end; }
+.flight-card .price { font-size: 1.4rem; font-weight: 800; }
+.flight-card .price small { font-size: .72rem; color: var(--muted); font-weight: 500; display: block; text-align: right; }
+@media (max-width: 860px) {
+  .flight-card { grid-template-columns: 1fr; gap: .9rem; }
+  .flight-card .buy { justify-items: stretch; text-align: left; grid-template-columns: 1fr auto; align-items: center; }
+  .flight-card .price small { text-align: left; }
+}
+
+/* ---------- Seat map ---------- */
+.seat-panel { max-height: 560px; overflow: auto; padding: 1rem; background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius); }
+.seat-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .8rem; color: var(--muted); margin-bottom: .8rem; }
+.seat-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: .35rem; vertical-align: -2px; }
+.seat-row { display: flex; align-items: center; justify-content: center; gap: .35rem; margin-bottom: .35rem; }
+.seat-row .row-no { width: 28px; text-align: center; font-size: .72rem; color: var(--muted); }
+.seat-row .aisle { width: 22px; }
+.seat {
+  width: 36px; height: 34px; border-radius: 8px 8px 6px 6px; border: 1px solid transparent;
+  font-size: .72rem; font-weight: 650; cursor: pointer; color: #fff;
+}
+.seat.economy  { background: #3b82f6; }
+.seat.business { background: #7c3aed; }
+.seat.first    { background: #db2777; }
+.seat:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+.seat.selected { background: #0f172a; outline: 3px solid var(--accent); }
+.seat:disabled { background: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
+
+/* ---------- Summary box ---------- */
+.summary { position: sticky; top: 90px; }
+.summary dl { margin: 0; display: grid; gap: .65rem; }
+.summary .row { display: flex; justify-content: space-between; gap: 1rem; font-size: .93rem; }
+.summary dt { color: var(--muted); }
+.summary dd { margin: 0; font-weight: 600; text-align: right; }
+.summary .total { border-top: 1px dashed #cbd5e1; padding-top: .9rem; margin-top: .4rem; font-size: 1.15rem; }
+
+/* ---------- Ticket / confirmation ---------- */
+.ticket {
+  display: grid; grid-template-columns: 1fr auto; gap: 1.2rem; align-items: center;
+  background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--brand);
+  border-radius: var(--radius); padding: 1.2rem 1.4rem; box-shadow: var(--shadow);
+}
+.ticket.cancelled { border-left-color: #94a3b8; opacity: .8; }
+.ticket .ref { font-weight: 800; letter-spacing: .06em; font-size: 1.05rem; }
+.ticket .meta { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; color: var(--muted); font-size: .9rem; margin-top: .35rem; }
+.ticket-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+@media (max-width: 640px) { .ticket { grid-template-columns: 1fr; } }
+
+.success-box { text-align: center; padding: 2.5rem 1.5rem; }
+.success-box .check {
+  width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 1rem;
+  display: grid; place-items: center; background: var(--success-bg); color: var(--success);
+}
+.success-box .check svg { width: 32px; height: 32px; }
+.success-box .big-ref { font-size: 1.8rem; font-weight: 800; letter-spacing: .08em; margin: .3rem 0 1rem; }
+
+/* ---------- Stats (admin) ---------- */
+.stat { padding: 1.2rem 1.4rem; }
+.stat .label { color: var(--muted); font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.stat .value { font-size: 1.9rem; font-weight: 800; margin-top: .2rem; }
+
+/* ---------- Alerts, empty, loading ---------- */
+.alert { padding: .85rem 1rem; border-radius: 10px; font-size: .93rem; border: 1px solid; }
+.alert-info    { background: var(--info-bg);    color: var(--info);    border-color: #c4d6fb; }
+.alert-warn    { background: var(--warn-bg);    color: var(--warn);    border-color: #f3d9a1; }
+.alert-danger  { background: var(--danger-bg);  color: var(--danger);  border-color: #f5c2bd; }
+
+.empty { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
+.empty strong { display: block; color: var(--text); margin-bottom: .3rem; }
+
+.skeleton {
+  height: 72px; border-radius: var(--radius);
+  background: linear-gradient(90deg, #e8eef6 25%, #f3f6fb 37%, #e8eef6 63%);
+  background-size: 400% 100%; animation: shimmer 1.3s ease infinite;
+}
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+.spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .5); border-top-color: #fff; animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Toasts ---------- */
+#toast-root { position: fixed; right: 1rem; bottom: 1rem; z-index: 100; display: grid; gap: .6rem; max-width: min(380px, calc(100vw - 2rem)); }
+.toast {
+  background: var(--navy); color: #fff; padding: .85rem 1.1rem; border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .25); font-size: .93rem; border-left: 4px solid var(--accent);
+  animation: toast-in .2s ease-out;
+}
+.toast.success { border-left-color: #34d399; }
+.toast.error   { border-left-color: #f87171; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.status-select {
+  padding: .35rem .5rem; border: 1px solid #cdd7e5; border-radius: 8px;
+  font: inherit; font-size: .85rem; background: #fff;
+}
+
+/* ---------- Auth (admin login) ---------- */
+.auth-card { max-width: 420px; margin: 0 auto; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.section-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 2rem 0 1rem; }
+.section-title h2 { margin: 0; font-size: 1.3rem; }

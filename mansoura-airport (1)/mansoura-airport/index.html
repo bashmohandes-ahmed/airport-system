@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mansoura Airport | Flights, Bookings &amp; Passenger Services</title>
+  <meta name="description" content="Check live departures and arrivals at Mansoura Airport, search flights, choose your seat and manage your booking online.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2-7h-4l-2 2h-3l2-4-2-4h3l2 2h4l-2-7h3z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">Mansoura &middot; MNS</span>
+        <h1>Your gateway from the Delta to the world</h1>
+        <p class="lead">Check live departures and arrivals, find the right flight, pick your seat and manage your booking, all in one place.</p>
+        <div class="hero-stats">
+          <div><strong>6</strong><span>Destinations</span></div>
+          <div><strong>5</strong><span>Partner airlines</span></div>
+          <div><strong>24/7</strong><span>Online booking</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container pull-up" aria-labelledby="search-title">
+      <form class="card" id="search-form">
+        <h2 id="search-title" class="sr-only">Search flights</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="search-from">From</label>
+            <select id="search-from"><option value="">Anywhere</option></select>
+          </div>
+          <div class="field">
+            <label for="search-to">To</label>
+            <select id="search-to"><option value="">Anywhere</option></select>
+          </div>
+          <div class="field">
+            <label for="search-date">Date</label>
+            <input type="date" id="search-date">
+          </div>
+          <button class="btn btn-primary" type="submit">Search flights</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section" aria-labelledby="board-heading">
+      <div class="container">
+        <div class="board-head">
+          <div>
+            <h2 id="board-heading">Departures</h2>
+            <p class="muted" style="margin:0">Live flight information for Mansoura Airport.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Board type">
+            <button class="tab active" data-board="departures" role="tab">Departures</button>
+            <button class="tab" data-board="arrivals" role="tab">Arrivals</button>
+          </div>
+        </div>
+        <div id="board-state"></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Time</th><th>Date</th><th>Flight</th><th id="board-col-city">To</th>
+                <th>Airline</th><th>Gate</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="board-body"></tbody>
+          </table>
+        </div>
+        <p style="margin-top:1rem"><a href="flights.html">View the full schedule &rarr;</a></p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything for a smooth journey</h2>
+          <p>From choosing your seat to changing plans, the essentials are a few clicks away.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+            <h3>Find your flight</h3>
+            <p>Filter by destination, date and status to see exactly what is flying and when.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21h8M9 17v4M15 17v4"/></svg></div>
+            <h3>Choose your seat</h3>
+            <p>See the cabin map in real time and pick First, Business or Economy seats.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Manage with confidence</h3>
+            <p>Look up your booking with your passport and email, or cancel for a refund in seconds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-root" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/home.js"></script>
+</body>
+</html>

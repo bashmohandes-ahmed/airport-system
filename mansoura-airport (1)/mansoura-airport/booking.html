@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Flight | Mansoura Airport</title>
+  <meta name="description" content="Choose your seat, enter passenger details and confirm your booking.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2-7h-4l-2 2h-3l2-4-2-4h3l2 2h4l-2-7h3z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 id="flight-title">Book your flight</h1>
+        <p id="flight-subtitle">Select a seat and enter your details.</p>
+      </div>
+    </section>
+
+    <section class="container" style="margin-top:-2rem;padding-bottom:2rem;position:relative;z-index:2">
+      <div id="booking-content"><div class="skeleton"></div></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-root" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/booking.js"></script>
+</body>
+</html>

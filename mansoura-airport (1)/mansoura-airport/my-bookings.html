@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Bookings | Mansoura Airport</title>
+  <meta name="description" content="Look up or cancel your Mansoura Airport booking with your passport number and email.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2-7h-4l-2 2h-3l2-4-2-4h3l2 2h4l-2-7h3z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Manage my booking</h1>
+        <p>Enter the passport number and email you used when booking.</p>
+      </div>
+    </section>
+
+    <section class="container pull-up" style="padding-bottom:2rem">
+      <form class="card" id="lookup-form" novalidate>
+        <div class="form-grid cols-3" style="grid-template-columns: 1fr 1fr auto;">
+          <div class="field"><label for="lookup-passport">Passport number</label>
+            <input id="lookup-passport" required maxlength="20" autocomplete="off"></div>
+          <div class="field"><label for="lookup-email">Booking email</label>
+            <input id="lookup-email" type="email" required maxlength="120" autocomplete="email"></div>
+          <button class="btn btn-primary" id="lookup-submit" type="submit">Find bookings</button>
+        </div>
+      </form>
+
+      <div id="booking-results" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-root" role="status" aria-live="polite"></div>
+  <script type="module" src="js/pages/my-bookings.js"></script>
+</body>
+</html>
